@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tomoshi Dot · the keychain that stays on</title>
+<meta name="description" content="Tomoshi Dot is a small OLED keychain with a creature living in its screen. It blinks, naps, hides in your pocket and wakes when you pick it up. Reserve yours.">
+<meta name="theme-color" content="#07090D">
+<meta property="og:title" content="Tomoshi Dot · still on.">
+<meta property="og:description" content="A keychain with a little creature living in its screen.">
+<meta property="og:image" content="assets/img/og.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%2307090D'/><rect x='14' y='6' width='3' height='3' fill='%23F0A43C'/><rect x='8' y='12' width='16' height='12' rx='5' fill='%23EAF6FF'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..800&family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/scrollcraft.css">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body data-mood="awake">
+
+<a class="skip" href="#reserve">Skip to reserve</a>
+<span data-sc-progress></span>
+<div class="sc-grain" aria-hidden="true"></div>
+<div class="dimmer" aria-hidden="true"></div>
+
+<!-- The nav is the device's own status line: state · contrast · power. -->
+<header class="status" aria-label="Tomoshi Dot">
+  <a class="status__mark" href="#idle" data-px>tomoshi dot</a>
+  <nav class="status__states" aria-label="Sections">
+    <a href="#idle" data-px data-state="idle">idle</a>
+    <a href="#boot" data-px data-state="boot">boot</a>
+    <a href="#moods" data-px data-state="moods">moods</a>
+    <a href="#pocket" data-px data-state="pocket">pocket</a>
+    <a href="#inside" data-px data-state="inside">inside</a>
+    <a href="#reserve" data-px data-state="reserve" class="status__reserve">reserve</a>
+  </nav>
+  <p class="status__reg" aria-live="polite">
+    <span data-px data-reg="contrast">contrast 0xcf</span>
+    <span data-px data-reg="power">usb</span>
+  </p>
+</header>
+
+<main id="top">
+
+  <!-- 1 · IDLE: the product already powered on, hanging in a dark entryway.
+       Four planes: far plate, the 3D keychain, near bokeh, and the glow. -->
+  <section id="idle" class="hero" data-ground="#07090D" data-state-name="idle">
+    <div class="hero__stage">
+      <picture class="hero__far" data-plane="far">
+        <source media="(max-width: 760px)" srcset="assets/img/hero-far-m.webp">
+        <img src="assets/img/hero-far.webp" alt="" width="1920" height="1080" fetchpriority="high">
+      </picture>
+      <div class="hero__glow" data-plane="glow" aria-hidden="true"></div>
+      <canvas class="hero__device" data-plane="device" aria-label="Tomoshi Dot keychain, its screen showing Tomoshi idling" role="img"></canvas>
+      <div class="hero__fallback panel" hidden><canvas width="512" height="256" data-screen="idle" aria-hidden="true"></canvas></div>
+      <img class="hero__near" data-plane="near" src="assets/img/hero-near.webp" alt="" width="1920" height="1080" aria-hidden="true">
+      <div class="hero__scrim" aria-hidden="true"></div>
+      <div class="hero__copy">
+        <h1 class="sc-display sc-display--xl hero__title">Still on.</h1>
+        <p class="sc-lede">Tomoshi Dot is a keychain with a small creature living in its screen. It blinks, naps, hides in your pocket and wakes up when you come back.</p>
+        <a class="act-link" href="#reserve">Reserve yours</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · BOOT: the peak. Blackout, one pixel, a body, then the pull-back. -->
+  <section id="boot" class="origin" data-sc-act="pin" data-sc-span="4" data-ground="#000000" data-state-name="boot">
+    <div data-sc-stage class="origin__stage">
+      <canvas class="origin__panel" width="1024" height="512" aria-hidden="true"></canvas>
+      <canvas class="origin__device" aria-hidden="true"></canvas>
+      <p class="origin__line origin__line--a" data-sc-cue="0.03 0.17 0.08">Every screen goes dark eventually.</p>
+      <p class="origin__line origin__line--b" data-sc-cue="0.19 0.33 0.24">One pixel didn't.</p>
+      <div class="origin__name" data-sc-cue="0.8">
+        <h2 class="sc-display sc-display--lg">Tomoshi.</h2>
+        <p class="sc-body">The pixel that stayed on. Now it lives on your keys.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · MOODS: a sideways drawer of live screens, every one running the
+       firmware's own animation, labelled with what triggers it. -->
+  <section id="moods" class="moods" data-sc-act="pan" data-sc-span="2.8" data-ground="#0D1016" data-state-name="moods">
+    <div data-sc-stage class="moods__stage">
+      <div class="rail" data-sc-pan="0.08">
+        <div class="rail__lead">
+          <h2 class="sc-display sc-display--md">It has moods.</h2>
+          <p class="sc-body">Each one is set off by something real: the light sensor, the motion sensor, the charger, a button, or time passing.</p>
+        </div>
+        <article class="mood">
+          <div class="panel" data-sc-tilt="5"><canvas width="512" height="256" data-screen="sleep" aria-hidden="true"></canvas></div>
+          <h3 class="mood__state" data-px>sleep</h3>
+          <p class="mood__how">Leave it alone for a while. It dims and dozes, and the Spark keeps a slow pulse.</p>
+        </article>
+        <article class="mood">
+          <div class="panel" data-sc-tilt="5"><canvas width="512" height="256" data-screen="wake" aria-hidden="true"></canvas></div>
+          <h3 class="mood__state" data-px>wake</h3>
+          <p class="mood__how">Pick it up or press a button. It hops, and it's glad you're back.</p>
+        </article>
+        <article class="mood">
+          <div class="panel" data-sc-tilt="5"><canvas width="512" height="256" data-screen="covered" aria-hidden="true"></canvas></div>
+          <h3 class="mood__state" data-px>covered</h3>
+          <p class="mood__how">Slip it into a pocket. The light sensor goes dark, so it curls up and keeps one pixel lit.</p>
+        </article>
+        <article class="mood">
+          <div class="panel" data-sc-tilt="5"><canvas width="512" height="256" data-screen="shake" aria-hidden="true"></canvas></div>
+          <h3 class="mood__state" data-px>shake</h3>
+          <p class="mood__how">Shake your keys. The motion sensor notices, and so do its eyes.</p>
+        </article>
+        <article class="mood">
+          <div class="panel" data-sc-tilt="5"><canvas width="512" height="256" data-screen="charging" aria-hidden="true"></canvas></div>
+          <h3 class="mood__state" data-px>charging</h3>
+          <p class="mood__how">Plug in USB-C. It closes its eyes and glows in slow breaths.</p>
+        </article>
+        <article class="mood">
+          <div class="panel" data-sc-tilt="5"><canvas width="512" height="256" data-screen="lowbatt" aria-hidden="true"></canvas></div>
+          <h3 class="mood__state" data-px>low battery</h3>
+          <p class="mood__how">Let it run down. It shrinks, gets sleepy and asks for five more minutes.</p>
+        </article>
+        <article class="mood">
+          <div class="panel" data-sc-tilt="5"><canvas width="512" height="256" data-screen="milestone" aria-hidden="true"></canvas></div>
+          <h3 class="mood__state" data-px>milestone</h3>
+          <p class="mood__how">Keep it with you. On day 100 it notices, and celebrates.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · POCKET: a change of state, screen becomes room. -->
+  <section id="pocket" class="pocket" data-sc-act="flow" data-ground="#07090D" data-state-name="pocket">
+    <figure class="pocket__photo" data-sc-reveal="iris" data-sc-reveal-at="0.08 0.46">
+      <picture>
+        <source media="(max-width: 760px)" srcset="assets/img/pocket-m.webp">
+        <img src="assets/img/pocket.webp" width="1920" height="1080" loading="lazy" alt="A set of keys on a bedside table at night, the small keychain screen giving off the only light in the room.">
+      </picture>
+    </figure>
+    <div class="pocket__copy sc-wrap">
+      <div class="sc-stack" data-sc-in data-sc-stagger="80">
+        <h2 class="sc-display sc-display--lg">It lives on your keys.</h2>
+        <p class="sc-body">On the nightstand it dozes. In your pocket it curls up in the dark. When you pick your keys up in the morning, someone is already awake.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · INSIDE: the 3D keychain comes apart under the hand. -->
+  <section id="inside" class="inside" data-sc-act="pin" data-sc-span="2.2" data-ground="#0A0D12" data-state-name="inside">
+    <div data-sc-stage class="inside__stage">
+      <canvas class="inside__device" aria-label="Exploded view of Tomoshi Dot: shell, screen, board, battery and back" role="img"></canvas>
+      <div class="inside__copy">
+        <h2 class="sc-display sc-display--md" data-sc-cue="0 0.98 0">What's inside.</h2>
+        <ol class="parts">
+          <li data-part="front" data-sc-cue="0.12"><span class="parts__name">Front shell</span>Soft shell with two buttons under the screen.</li>
+          <li data-part="oled" data-sc-cue="0.24"><span class="parts__name">Screen</span>0.96 inch OLED, 128 × 64 pixels, one colour. Tomoshi is drawn on these, pixel by pixel.</li>
+          <li data-part="board" data-sc-cue="0.36"><span class="parts__name">Board</span>ESP32-C3 with Wi-Fi and Bluetooth LE, a motion sensor and a light sensor.</li>
+          <li data-part="battery" data-sc-cue="0.48"><span class="parts__name">Battery</span>Rechargeable lithium cell, charged over USB-C.</li>
+          <li data-part="back" data-sc-cue="0.6"><span class="parts__name">Back shell</span>Closes it up and carries the key ring.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · RESERVE: the page powers down around the form, the last lit thing. -->
+  <section id="reserve" class="reserve" data-ground="#000000" data-state-name="reserve">
+    <div class="sc-wrap reserve__grid">
+      <div class="spec" data-sc-in>
+        <h2 class="sc-display sc-display--md">The details.</h2>
+        <dl class="spec__list">
+          <div><dt>Processor</dt><dd>ESP32-C3, RISC-V, Wi-Fi and Bluetooth LE</dd></div>
+          <div><dt>Display</dt><dd>0.96 inch monochrome OLED, 128 × 64</dd></div>
+          <div><dt>Sensors</dt><dd>Motion (MPU6050) and ambient light</dd></div>
+          <div><dt>Controls</dt><dd>Two buttons</dd></div>
+          <div><dt>Power</dt><dd>Rechargeable lithium cell, USB-C charging</dd></div>
+          <div><dt>Firmware</dt><dd>Open source, Arduino framework on PlatformIO</dd></div>
+          <div><dt>Battery life</dt><dd>Being measured on prototypes</dd></div>
+          <div><dt>Price</dt><dd>Announced at launch</dd></div>
+        </dl>
+      </div>
+
+      <div class="reserve__lit">
+        <div class="panel panel--small"><canvas width="384" height="192" data-screen="idle" data-screen-quiet aria-hidden="true"></canvas></div>
+        <h2 class="sc-display sc-display--lg">Reserve yours.</h2>
+        <p class="sc-body">No payment, nothing to cancel. Leave your email and we'll write once, when Tomoshi Dot is ready, with the price and a link to order.</p>
+        <form class="reserve__form" method="post" novalidate>
+          <label for="email">Email</label>
+          <div class="reserve__row">
+            <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+            <button type="submit">Reserve yours</button>
+          </div>
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="reserve__trap" aria-hidden="true">
+          <p class="reserve__msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+    <footer class="foot sc-wrap">
+      <p><span data-px>still on.</span></p>
+      <p class="foot__small">Tomoshi Dot is a pre-launch product. Specifications may change before it ships. © 2026 Tomoshi.</p>
+    </footer>
+  </section>
+
+</main>
+
+<script src="js/scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
