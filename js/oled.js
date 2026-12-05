@@ -22,6 +22,9 @@ const F = {
   y: [12, 80, 80, 80, 60], z: [68, 100, 84, 76, 68],
 };
 
+/** The 5x7 glyph for a character, as five column bytes (LSB = top row). */
+export const glyph = (ch) => F[ch] || F[ch.toLowerCase()] || F['?'];
+
 const parse = (rows) => {
   const pts = [];
   rows.forEach((r, y) => [...r].forEach((c, x) => { if (c === '#') pts.push([x, y]); }));
@@ -80,7 +83,7 @@ function smallEyes(fb, mode, ox, oy) {
 
 export function text(fb, str, x, y) {
   for (const ch of str) {
-    const g = F[ch] || F[ch.toLowerCase()] || F['?'];
+    const g = glyph(ch);
     for (let i = 0; i < 5; i++) for (let r = 0; r < 7; r++) if ((g[i] >> r) & 1) px(fb, x + i, y + r, 1);
     x += 6;
   }
