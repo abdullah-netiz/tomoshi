@@ -29,20 +29,19 @@ function roundedRectShape(w, h, r) {
   return s;
 }
 
-// A mochi half: soft pillowy bevel on the outside, flat where the halves meet.
+// A mochi half with a pillowy bevel on both faces. Assembled, the two halves
+// overlap inside the shell and read as one soft 1.3 cm body.
 function shellHalf(material) {
   const depth = SHELL_D / 2 - 0.32;
   const geo = new THREE.ExtrudeGeometry(roundedRectShape(SHELL_W - 0.64, SHELL_H - 0.64, 1.05), {
     depth, bevelEnabled: true, bevelThickness: 0.32, bevelSize: 0.32, bevelSegments: 10, curveSegments: 32,
   });
-  // keep only an outward bevel: move the back face onto z = 0
-  geo.translate(0, 0, 0);
   const m = new THREE.Mesh(geo, material);
   m.castShadow = true;
   return m;
 }
 
-export function createKeychain({ screenCanvas, envIntensity = 0.35 } = {}) {
+export function createKeychain({ screenCanvas } = {}) {
   const group = new THREE.Group();        // the whole device, pivot at its centre
   const parts = {};                        // named parts for the exploded view
 
@@ -97,11 +96,14 @@ export function createKeychain({ screenCanvas, envIntensity = 0.35 } = {}) {
   // key ring: a lug on the shell and a split ring through it
   const ringMat = new THREE.MeshPhysicalMaterial({ color: COLORS.ring, metalness: 1, roughness: 0.22 });
   const lug = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.1, 16, 40), shellMat);
-  lug.position.set(-1.55, SHELL_H / 2 + 0.05, 0);
+  // the lug stands in the YZ plane, so its hole runs along x
+  lug.position.set(-1.2, SHELL_H / 2 + 0.1, 0);
   lug.rotation.y = Math.PI / 2;
+  // the ring's lowest point sits on its own vertical axis, so turning it about
+  // y keeps that point threaded through the lug
   const ring = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.06, 18, 90), ringMat);
-  ring.position.set(-1.55, SHELL_H / 2 + 0.95, 0);
-  ring.rotation.set(0.15, 0, 0.35);
+  ring.position.set(-1.2, SHELL_H / 2 + 0.95, 0);
+  ring.rotation.set(0, 0.6, 0);
   const ringGroup = new THREE.Group();
   ringGroup.add(lug, ring);
 
