@@ -41,7 +41,12 @@ reusing: a grammar, a nav treatment, a close pattern, a signature move, an
 act-count-and-length band. The shared columns are what the next build inherits
 as a constraint, so writing them down is the whole point.
 
-Nothing is taken yet.
+- **State machine** grammar, with acts named as device states and hard-cut grounds.
+- **Status-line nav** drawn in a device's own pixel font.
+- **Shutdown close** where the page dims around the form.
+- **Page-wide idle sleep** as a signature (dimming on inactivity, waking on input).
+- **Pixel-to-3D pull-back**: a 2D panel at viewport scale handed off to a 3D object's screen at matched projected size.
+- Band: 6 acts at about 12.9vh.
 
 ---
 
