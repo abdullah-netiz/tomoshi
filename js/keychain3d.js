@@ -11,7 +11,7 @@ const SHELL_W = 4.4, SHELL_H = 3.6, SHELL_D = 1.3;
 const SCREEN_W = 2.56, SCREEN_H = 1.28;
 
 const COLORS = {
-  shell: 0xeee8df,     // warm bone, soft-touch
+  shell: 0xd8d0c4,     // warm bone, soft-touch
   bezel: 0x050608,
   board: 0x14231b,
   chip: 0x2b2f36,
@@ -172,19 +172,19 @@ export function createStage(canvas, { fov = 30, exposure = 1.0 } = {}) {
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.35;
+  scene.environmentIntensity = 0.22;
 
   const camera = new THREE.PerspectiveCamera(fov, 1, 0.1, 200);
   camera.position.set(0, 0, 16);
 
-  const key = new THREE.DirectionalLight(0xdfe9ff, 1.4);
+  const key = new THREE.DirectionalLight(0xdfe9ff, 0.9);
   key.position.set(-4, 5, 9);
   key.castShadow = true;
   key.shadow.mapSize.set(1024, 1024);
-  const rim = new THREE.DirectionalLight(0xffb45a, 1.1);
+  const rim = new THREE.DirectionalLight(0xffb45a, 1.6);
   rim.position.set(6, 2, -6);
   const fill = new THREE.HemisphereLight(0x9fb4d8, 0x0a0c10, 0.35);
-  const glow = new THREE.PointLight(0xcfe6ff, 2.2, 9, 1.6);   // the screen lighting its own face
+  const glow = new THREE.PointLight(0xcfe6ff, 1.1, 6, 1.6);   // the screen lighting its own face
   glow.position.set(0, 0.3, 2.2);
   scene.add(key, rim, fill, glow);
 
