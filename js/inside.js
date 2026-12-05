@@ -33,7 +33,7 @@ export function initInside() {
     const narrow = isNarrow();
     const cam = stage.camera;
     const yaw = lerp(0.55, 1.05, e) + (rm ? 0 : Math.sin(now / 5000) * 0.03);
-    const d = lerp(narrow ? 26 : 21, narrow ? 31 : 24, e);
+    const d = lerp(narrow ? 19 : 21, narrow ? 22 : 24, e);
     cam.position.set(Math.sin(yaw) * d, lerp(2.2, 4.2, e), Math.cos(yaw) * d);
     cam.lookAt(0, 0.2, lerp(0, 0.5, e));
     stage.render();
