@@ -1,1 +1,81 @@
-# tomoshi
+# Tomoshi Dot
+
+The launch site for **Tomoshi Dot**, an OLED keychain with a small creature living in its screen.
+It tells the product's story in six acts, shows what is inside, and takes pre-order reservations.
+
+The page runs the same state machine as the keychain. Stop scrolling for a while and the whole site
+falls asleep with Tomoshi; move and it wakes with a hop; scroll hard and every screen gets dizzy.
+
+## The six acts
+
+| Act | State | What happens |
+|---|---|---|
+| 1 | `idle` | The keychain hangs in a dark entryway, swinging toward your pointer. Its screen is live. |
+| 2 | `boot` | The page goes black. One pixel stays on and grows into Tomoshi, then pulls back into the 3D device. |
+| 3 | `moods` | A sideways drawer of live screens: sleep, wake, covered, shake, charging, low battery, milestone. |
+| 4 | `pocket` | A wipe from the screen to the keys on a bedside table at night. |
+| 5 | `inside` | The keychain comes apart layer by layer: shell, screen, board, battery, back. |
+| 6 | `reserve` | The specs, then the page powers down around the reservation form. |
+
+Every screen on the page is drawn by `js/oled.js`, a port of the firmware's own renderer, so the
+frames you see are the frames the device shows.
+
+## Run it locally
+
+It is a static site with no build step, but it must be served over HTTP (ES modules do not load
+from `file://`):
+
+```sh
+npx serve .
+```
+
+or any other static server, then open the printed address.
+
+## Turn on reservations
+
+The form is honest by default: with no endpoint it tells visitors reservations are not open yet and
+sends nothing. To collect emails:
+
+1. Create a form endpoint that accepts a POST with an `email` field and answers JSON. A free
+   [Formspree](https://formspree.io) form works as is (the hidden `_gotcha` field is its spam trap).
+2. Paste the URL into `js/config.js`:
+
+   ```js
+   export const RESERVE_ENDPOINT = 'https://formspree.io/f/your-id';
+   ```
+
+No payment details are ever collected on this page.
+
+## Deploy
+
+Push to `main` and enable GitHub Pages for the repository (Settings → Pages → Deploy from branch,
+`main`, root). `.nojekyll` is already in place. Once you know the final address, make the
+`og:image` URL in `index.html` absolute so link previews pick it up everywhere.
+
+## Layout
+
+```
+index.html            the page: six acts of semantic markup
+css/scrollcraft.css   scroll engine styles (vendored, unmodified)
+css/site.css          the page's own theme and layout
+js/scrollcraft.js     scroll engine (vendored, unmodified)
+js/oled.js            Tomoshi's 128x64 renderer, shared with the firmware
+js/keychain3d.js      the three.js keychain model and lighting
+js/screens.js         one clock for every screen on the page
+js/mood.js            the sleep / wake / shake state machine
+js/status.js          the status-line nav
+js/pixel.js           labels drawn in the device's 5x7 font
+js/hero.js            act 1      js/origin.js   act 2
+js/inside.js          act 5      js/reserve.js  act 6
+js/config.js          the reservation endpoint
+assets/img/           generated night photography (kie.ai) and the social card
+scrollcraft/          the creative brief and the build registry
+```
+
+three.js is loaded from jsDelivr, pinned to 0.170.0. If it cannot load, or the browser has no
+WebGL, the hero falls back to a flat live panel and the boot sequence still plays in full.
+
+## Honesty rules
+
+Pre-launch, so: no price, no ship date, no battery-life figure, no reviews and no counters. The
+specs list only what the hardware actually is.
