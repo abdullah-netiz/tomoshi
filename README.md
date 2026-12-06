@@ -31,20 +31,18 @@ npx serve .
 
 or any other static server, then open the printed address.
 
-## Turn on reservations
+## Reservations
 
-The form is honest by default: with no endpoint it tells visitors reservations are not open yet and
-sends nothing. To collect emails:
+The waitlist posts to a Formspree form (`https://formspree.io/f/xzegbgka`), set in `js/config.js`
+and as the form's `action`.
 
-1. Create a form endpoint that accepts a POST with an `email` field and answers JSON. A free
-   [Formspree](https://formspree.io) form works as is (the hidden `_gotcha` field is its spam trap).
-2. Paste the URL into `js/config.js`:
+- With JavaScript, `js/reserve.js` sends the email with `fetch` and shows the result in place,
+  including Formspree's own error message if a submission is rejected.
+- Without JavaScript, the form posts straight to Formspree, which shows its own thank-you page.
+- The hidden `_gotcha` field is Formspree's spam trap.
 
-   ```js
-   export const RESERVE_ENDPOINT = 'https://formspree.io/f/your-id';
-   ```
-
-No payment details are ever collected on this page.
+To move to another form, change the URL in both places. Emptying `RESERVE_ENDPOINT` makes the form
+say reservations aren't open and send nothing. No payment details are ever collected on this page.
 
 ## Deploy
 
