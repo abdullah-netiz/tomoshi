@@ -46,9 +46,10 @@ say reservations aren't open and send nothing. No payment details are ever colle
 
 ## Deploy
 
-Push to `main` and enable GitHub Pages for the repository (Settings → Pages → Deploy from branch,
-`main`, root). `.nojekyll` is already in place. Once you know the final address, make the
-`og:image` URL in `index.html` absolute so link previews pick it up everywhere.
+The site is published with GitHub Pages from `main` (root) at
+https://abdullah-netiz.github.io/tomoshi/. Every push to `main` redeploys it. `.nojekyll` keeps Pages
+from running Jekyll. If the address changes (a custom domain, say), update `og:image` and `og:url`
+in `index.html`, which must be absolute for link previews.
 
 ## Layout
 
