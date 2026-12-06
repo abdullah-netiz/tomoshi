@@ -48,12 +48,19 @@ export function initReserve() {
         headers: { Accept: 'application/json' },
         body: new FormData(form),
       });
-      if (!res.ok) throw new Error(String(res.status));
+      if (!res.ok) {
+        // Formspree answers { errors: [{ field, message }] } on a rejected submission
+        const data = await res.json().catch(() => null);
+        const first = data && Array.isArray(data.errors) && data.errors[0];
+        const err = new Error(String(res.status));
+        if (first && first.message) err.detail = first.message;
+        throw err;
+      }
       form.reset();
       say("You're on the list. We'll write once, when it's ready.", 'ok');
       screen.set('full');
-    } catch {
-      say("That didn't go through. Please try again in a moment.", 'err');
+    } catch (err) {
+      say(err && err.detail ? `That didn't go through: ${err.detail}` : "That didn't go through. Please try again in a moment.", 'err');
     } finally {
       button.disabled = false;
     }
